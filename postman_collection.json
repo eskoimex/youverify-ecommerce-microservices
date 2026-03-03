@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "Ecommerce Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Customers",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/customers",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "customers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Products",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3002/products",
+          "host": [
+            "localhost"
+          ],
+          "port": "3002",
+          "path": [
+            "products"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customerId\":\"<id>\",\"productId\":\"<id>\",\"amount\":100}"
+        },
+        "url": {
+          "raw": "http://localhost:3003/orders",
+          "host": [
+            "localhost"
+          ],
+          "port": "3003",
+          "path": [
+            "orders"
+          ]
+        }
+      }
+    }
+  ]
+}

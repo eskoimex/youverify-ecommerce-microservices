@@ -1,0 +1,59 @@
+
+services:
+  mongo:
+    image: mongo:6
+    restart: always
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    restart: always
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+
+  customer-service:
+    build: ./customer-service
+    env_file: ./customer-service/.env
+    ports:
+      - '3001:3001'
+    depends_on:
+      - mongo
+
+  product-service:
+    build: ./product-service
+    env_file: ./product-service/.env
+    ports:
+      - '3002:3002'
+    depends_on:
+      - mongo
+
+  order-service:
+    build: ./order-service
+    env_file: ./order-service/.env
+    ports:
+      - '3003:3003'
+    depends_on:
+      - mongo
+      - payment-service
+
+  payment-service:
+    build: ./payment-service
+    env_file: ./payment-service/.env
+    ports:
+      - '3004:3004'
+    depends_on:
+      - rabbitmq
+
+  worker:
+    build: ./worker
+    env_file: ./worker/.env
+    depends_on:
+      - rabbitmq
+      - mongo
+
+volumes:
+  mongo_data:

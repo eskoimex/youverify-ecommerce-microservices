@@ -1,0 +1,4 @@
+const express = require("express");
+const r = express.Router();
+r.get("/health", (req, res) => res.json({ ok: true }));
+module.exports = r;

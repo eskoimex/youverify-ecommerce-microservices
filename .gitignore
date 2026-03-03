@@ -1,0 +1,69 @@
+# Node modules
+node_modules/
+**/node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory (from Jest/nyc)
+coverage/
+**/coverage/
+
+# Build outputs
+dist/
+build/
+.cache/
+.next/
+out/
+
+# Environment files (keep local only, never commit secrets)
+.env
+.env.*
+!.env.example
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+.docker/
+**/.docker/
+
+# Debug / editor files
+*.swp
+*.swo
+*.bak
+*.tmp
+*.temp
+.vscode/
+.idea/
+*.iml
+
+# Lockfiles (optional - ignore if you want reproducible builds with lockfiles committed)
+# Uncomment if you don’t want to track them:
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Test results / reports
+jest-stare/
+test-report.xml
+
+# Mongo / database dumps
+dump/
+*.sql
+*.sqlite
+*.db
+*.rdb
